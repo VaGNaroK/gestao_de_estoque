@@ -1,0 +1,91 @@
+POST http://localhost:8080/veiculos
+Content-Type: application/json
+
+{
+  "ano": 2023,
+  "cor": "Azul",
+  "preco": 53000.00,
+  "quilometragem": 60000.0,
+  "status": "Disponível"
+}
+
+### Listar todos os veículos cadastrados
+GET http://localhost:8080/veiculos
+Accept: application/json
+
+###
+
+### Atualizar o preço e a quilometragem do veículo de ID 1
+PUT http://localhost:8080/veiculos/2
+Content-Type: application/json
+
+{
+  "preco": 45000.00,
+  "quilometragem": 35000.0,
+  "status": "Vendido"
+}
+
+###
+
+### Deletar o veículo de ID 1
+DELETE http://localhost:8080/veiculos/1
+
+###
+
+### Cadastrar a Marca
+POST http://localhost:8080/marcas
+Content-Type: application/json
+
+{
+  "nome": "Ford"
+}
+
+###
+
+### Cadastrar o Modelo
+POST http://localhost:8080/modelos
+Content-Type: application/json
+
+{
+  "nome": "Palio",
+  "marca": {
+    "id": 1
+  }
+}
+
+###
+
+### Cadastrar Veículo com Marca e Modelo
+POST http://localhost:8080/veiculos
+Content-Type: application/json
+
+{
+  "ano": 2020,
+  "cor": "Preto",
+  "preco": 45000.00,
+  "quilometragem": 50000.0,
+  "status": "Disponível",
+  "marca": {
+    "id": 1
+  },
+  "modelo": {
+    "id": 1
+  }
+}
+
+###
+### Filtrar apenas carros com status "Disponível"
+GET http://localhost:8080/veiculos/filtro?status=Disponível
+Accept: application/json
+
+###
+
+### Filtrar apenas carros do ano "2020"
+GET http://localhost:8080/veiculos/filtro?ano=2020
+Accept: application/json
+
+###
+
+### Filtro Combinado: Carros da marca "Fiat" que estejam "Disponível"
+GET http://localhost:8080/veiculos/filtro?marca=Fiat&status=Disponível
+Accept: application/json
